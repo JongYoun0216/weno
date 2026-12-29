@@ -1,0 +1,24 @@
+[project]
+name = "recording-summarizer"
+version = "0.1.0"
+description = "클로바노트 전사본을 정리하고 Word 양식 파일에 써서 완성해 주는 로컬 웹앱"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=1.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    "python-docx>=1.1",
+    "pypdf>=5.0",
+    "python-pptx>=1.0",
+    "markdown-it-py>=3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

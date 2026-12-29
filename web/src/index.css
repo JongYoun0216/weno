@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* shadcn 기본(neutral) 색. 컴포넌트는 bg-card, text-muted-foreground 같은 이름으로 이 값을 쓴다. */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.52 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --mark: oklch(0.96 0.07 95);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-mark: var(--mark);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    /* 기본 글자 크기를 키운다. 화면의 크기 단위가 모두 여기에 맞춰 함께 커진다. */
+    font-size: 112.5%;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    /* 한글이 낱말 중간에서 줄바꿈되지 않게 한다. 너무 긴 낱말은 넘치지 않도록 끊는다. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* 가는 스크롤 막대 */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* 서버가 만들어 준 정리본 HTML */
+.md {
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.md h1 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+.md h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 2rem 0 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+}
+.md h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.1rem 0 0.25rem;
+}
+.md p {
+  margin: 0.35rem 0;
+}
+.md ul,
+.md ol {
+  margin: 0.35rem 0;
+  padding-left: 1.3rem;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li {
+  margin: 0.3rem 0;
+}
+.md li > ul,
+.md li > ol {
+  margin: 0.2rem 0;
+}
+.md table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.6rem 0;
+  font-size: 0.9rem;
+}
+.md th,
+.md td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+.md th {
+  background: var(--muted);
+  font-weight: 600;
+}
+.md blockquote {
+  margin: 0.6rem 0;
+  padding: 0.2rem 0.9rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted-foreground);
+}
+.md code {
+  background: var(--muted);
+  border-radius: 4px;
+  padding: 0.05rem 0.3rem;
+  font-size: 0.82rem;
+}
+.md strong {
+  font-weight: 600;
+}
+
+/* 글을 써넣은 양식 문서 미리 보기 */
+.doc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.doc p {
+  margin: 0 0 0.35rem;
+  white-space: pre-wrap;
+}
+.doc p.gap {
+  margin: 0;
+  min-height: 0.75rem;
+}
+.doc p.center {
+  text-align: center;
+}
+.doc p.big {
+  font-size: 1.25rem;
+}
+.doc table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.4rem 0 0.6rem;
+}
+.doc td {
+  border: 1px solid oklch(0.62 0 0);
+  padding: 0.3rem 0.5rem;
+  vertical-align: top;
+}
+.doc td p {
+  margin: 0;
+}
+.doc .w {
+  background: var(--mark);
+}
+.doc strong {
+  font-weight: 600;
+}

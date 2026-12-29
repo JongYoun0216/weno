@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "recording-summarizer",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8642"],
+      "port": 8642
+    },
+    {
+      "name": "recording-summarizer-mock",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "python", "-m", "tests.demo_server"],
+      "port": 8766
+    }
+  ]
+}
